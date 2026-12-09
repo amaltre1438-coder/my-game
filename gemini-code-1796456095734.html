@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التقويم الختامي | خط الفوز — استرداد الرياض</title>
+
+  <!-- تحميل خطوط عربية حديثة وواضحة -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ["Cairo", "Tajawal", "sans-serif"],
+            tajawal: ["Tajawal", "Cairo", "sans-serif"],
+          },
+          colors: {
+            sand: {
+              50: "#fdfaf3",
+              100: "#f8f0dc",
+              200: "#efe0ba",
+              300: "#e2c88e",
+            },
+            heritage: {
+              green: "#0f4c2a",
+              greenLight: "#196c3d",
+              gold: "#d49b1a",
+              goldLight: "#f6c945",
+            },
+          },
+          boxShadow: {
+            card: "0 10px 25px -8px rgba(31, 41, 55, 0.12), 0 4px 10px -4px rgba(31, 41, 55, 0.06)",
+            win: "0 0 0 3px #d49b1a, 0 14px 30px -6px rgba(15, 76, 42, 0.35)",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: "Cairo", "Tajawal", sans-serif;
+      background-color: #fbf6e9;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 155, 26, 0.11) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(15, 76, 42, 0.09) 0%, transparent 42%),
+        linear-gradient(180deg, #fdfaf3 0%, #f7edd4 55%, #f1e2be 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* حركة خفيفة للبطاقات الفائزة ضمن خط الفوز */
+    @keyframes pulseWin {
+      0%, 100% {
+        transform: translateY(-2px) scale(1.01);
+      }
+      50% {
+        transform: translateY(-5px) scale(1.02);
+      }
+    }
+
+    .winning-card {
+      animation: pulseWin 2.2s ease-in-out infinite;
+    }
+
+    /* شريط تمرير أنيق داخل النافذة التفاعلية */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(15, 76, 42, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-emerald-700 selection:text-white">
+
+  <!-- حاوية التطبيق الرئيسية -->
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7">
+
+    <!-- الترويسة العلوية: العنوان + التعليمات + شريط المجموعات والتحكم -->
+    <header class="relative bg-white/90 backdrop-blur-md border-2 border-amber-400/70 rounded-3xl shadow-xl p-4 sm:p-6 mb-6 overflow-hidden">
+      <!-- زخرفة علوية مستوحاة من التراث النجدي -->
+      <div class="absolute top-0 inset-x-0 h-2 bg-gradient-to-l from-emerald-800 via-amber-500 to-emerald-800"></div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pt-1">
+        <!-- العنوان والتعليمات -->
+        <div class="space-y-2 text-center lg:text-right">
+          <div class="inline-flex items-center justify-center lg:justify-start gap-2 bg-emerald-900 text-amber-300 px-4 py-1.5 rounded-full text-sm sm:text-base font-extrabold shadow-sm">
+            <span>🏆</span>
+            <span>التقويم الختامي | خط الفوز</span>
+            <span>🏁</span>
+          </div>
+
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-black text-emerald-950 leading-snug">
+            استرداد الرياض — رحلة التحدي والقيادة
+          </h1>
+
+          <p class="text-sm sm:text-base font-bold text-slate-700 bg-amber-50/90 border border-amber-200/90 rounded-2xl px-4 py-2.5 leading-relaxed">
+            اختاري مع مجموعتك خطًا أفقيًا أو عموديًا أو قطريًا من ثلاث بطاقات متجاورة، ثم نفّذن مهام البطاقات لإكمال خط الفوز.
+          </p>
+        </div>
+
+        <!-- اختيار المجموعة، عداد الإنجاز، وزر إعادة البدء -->
+        <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3 shrink-0">
+          <!-- اختيار المجموعة (6 مجموعات) -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-sand-100 border border-amber-300/80 rounded-2xl p-1.5">
+            <span class="text-xs sm:text-sm font-bold text-emerald-900 px-2">المجموعة:</span>
+            <div id="groupSelector" class="flex flex-wrap items-center gap-1" role="group" aria-label="اختيار المجموعة">
+              <!-- تُملأ الأزرار ديناميكيًا -->
+            </div>
+          </div>
+
+          <!-- مؤشر الإنجاز وزر إعادة اللعب -->
+          <div class="flex items-center justify-between sm:justify-end gap-2.5 w-full sm:w-auto">
+            <div class="bg-emerald-50 border border-emerald-200 text-emerald-950 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-2">
+              <span>المنجز:</span>
+              <span id="completedCount" class="text-emerald-700 text-base">0 / 9</span>
+            </div>
+
+            <button
+              id="resetBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-1.5 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow transition cursor-pointer"
+            >
+              <span>↺</span>
+              <span>لعبة جديدة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- لافتة الاحتفال عند اكتمال خط الفوز -->
+      <div
+        id="winBanner"
+        class="hidden mt-4 bg-gradient-to-l from-emerald-900 via-emerald-800 to-amber-700 text-white rounded-2xl p-4 shadow-lg border border-amber-300/60 flex flex-col sm:flex-row items-center justify-between gap-3"
+      >
+        <div class="flex items-center gap-3 text-center sm:text-right">
+          <span class="text-3xl sm:text-4xl">🏅</span>
+          <div>
+            <p class="font-black text-base sm:text-lg text-amber-200">
+              مبارك! اكتمل «خط الفوز» بنجاح!
+            </p>
+            <p id="winDetails" class="text-xs sm:text-sm text-emerald-50 font-medium">
+              أنجزت المجموعة ثلاث بطاقات متجاورة ووصلت إلى خط النهاية.
+            </p>
+          </div>
+        </div>
+        <button
+          id="continuePlayBtn"
+          type="button"
+          class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl transition shrink-0 cursor-pointer"
+        >
+          متابعة استكشاف البطاقات
+        </button>
+      </div>
+    </header>
+
+    <!-- شبكة البطاقات التفاعلية 3x3 -->
+    <main aria-label="شبكة بطاقات التقويم الختامي">
+      <div
+        id="cardsGrid"
+        class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"
+      >
+        <!-- تُولد البطاقات التسع عبر JavaScript -->
+      </div>
+    </main>
+
+    <!-- مسار خط الفوز التفاعلي بالأسفل المستوحى من المشهد الصحراوي والقصر -->
+    <section
+      aria-label="مسار خط الفوز"
+      class="mt-7 bg-gradient-to-b from-amber-100/80 to-amber-200/80 border-2 border-amber-400/70 rounded-3xl p-4 sm:p-6 shadow-lg relative overflow-hidden"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🏰</span>
+          <h2 class="text-base sm:text-lg font-black text-emerald-950">
+            مؤشر التقدم نحو خط الفوز
+          </h2>
+        </div>
+        <span id="progressPercentLabel" class="text-xs sm:text-sm font-extrabold text-emerald-800 bg-white/80 px-3 py-1 rounded-full border border-amber-300 self-start sm:self-auto">
+          0% مكتمل
+        </span>
+      </div>
+
+      <!-- شريط المسار والـ 9 محطات -->
+      <div class="relative py-4 px-2">
+        <!-- خط المسار الخلفي -->
+        <div class="h-3 w-full bg-white/90 rounded-full border border-amber-400/60 overflow-hidden shadow-inner">
+          <div
+            id="progressBarFill"
+            class="h-full bg-gradient-to-l from-emerald-700 via-emerald-500 to-amber-400 transition-all duration-500 rounded-full"
+            style="width: 0%"
+          ></div>
+        </div>
+
+        <!-- نقاط التقدم التسع -->
+        <div id="trailNodes" class="grid grid-cols-9 gap-1 mt-3 text-center">
+          <!-- تُولد عبر JavaScript -->
+        </div>
+
+        <!-- علم خط الفوز في الطرف -->
+        <div class="mt-4 flex items-center justify-between text-xs sm:text-sm font-extrabold text-emerald-950">
+          <div class="flex items-center gap-2 bg-white/85 px-3 py-1.5 rounded-2xl border border-amber-300">
+            <span>🌴</span>
+            <span>نقطة الانطلاق</span>
+          </div>
+          <div class="flex items-center gap-2 bg-emerald-900 text-amber-300 px-3.5 py-1.5 rounded-2xl shadow">
+            <span>🏁</span>
+            <span>خط الفوز</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- نافذة العمل التفاعلية للبطاقة (Modal) -->
+  <div
+    id="cardModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-3 sm:p-5"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border-2 border-amber-400 overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- رأس النافذة -->
+      <div id="modalHeader" class="px-5 py-4 flex items-center justify-between gap-3 text-white bg-emerald-900">
+        <div class="flex items-center gap-2.5">
+          <span id="modalIcon" class="text-2xl bg-white/15 w-11 h-11 rounded-2xl flex items-center justify-center">📌</span>
+          <div>
+            <span id="modalBadge" class="text-[11px] font-bold uppercase tracking-wider bg-amber-400 text-emerald-950 px-2.5 py-0.5 rounded-full">
+              بطاقة رقم 1
+            </span>
+            <h2 id="modalTitle" class="text-lg sm:text-xl font-black mt-0.5">عنوان البطاقة</h2>
+          </div>
+        </div>
+
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="إغلاق النافذة"
+          class="w-10 h-10 rounded-2xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-lg font-bold transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- محتوى النافذة القابل للتمرير -->
+      <div id="modalBody" class="p-5 sm:p-6 overflow-y-auto custom-scroll space-y-5 flex-1">
+        <!-- نص السؤال الرئيسي -->
+        <div class="bg-sand-50 border border-amber-300/80 rounded-2xl p-4">
+          <p class="text-xs font-extrabold text-amber-800 mb-1">المهمة المطلوبة:</p>
+          <p id="modalPrompt" class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed"></p>
+        </div>
+
+        <!-- مساحة النشاط التفاعلي (تتغير حسب نوع البطاقة: ترتيب / سنة هجرية / إجابة نصية) -->
+        <div id="modalActivityArea" class="space-y-3">
+          <!-- يُحقن النشاط ديناميكيًا -->
+        </div>
+
+        <!-- رسالة ملاحظة / تنبيه داخل النافذة -->
+        <div id="modalFeedback" class="hidden rounded-2xl p-3.5 text-xs sm:text-sm font-bold border"></div>
+
+        <!-- قسم الإجابة النموذجية / دليل المعلم -->
+        <div class="border border-emerald-200/90 bg-emerald-50/60 rounded-2xl overflow-hidden">
+          <button
+            id="toggleModelAnswerBtn"
+            type="button"
+            class="w-full px-4 py-3 flex items-center justify-between text-right text-sm font-extrabold text-emerald-950 hover:bg-emerald-100/60 transition cursor-pointer"
+          >
+            <span class="flex items-center gap-2">
+              <span>💡</span>
+              <span>الإجابة النموذجية / دليل المعلم</span>
+            </span>
+            <span id="modelAnswerChevron" class="text-emerald-700 text-base">▼</span>
+          </button>
+
+          <div id="modelAnswerBox" class="hidden px-4 pb-4 pt-1 border-t border-emerald-200/70 text-sm text-slate-800 leading-relaxed space-y-2">
+            <p id="modelAnswerText" class="font-semibold"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- تذييل النافذة: زر اعتماد الإنجاز وإغلاق -->
+      <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <button
+          id="markCompletedBtn"
+          type="button"
+          class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base px-5 py-3 rounded-2xl shadow transition cursor-pointer"
+        >
+          <span>✓</span>
+          <span id="markCompletedLabel">تم إنجاز المهمة</span>
+        </button>
+
+        <button
+          id="cancelModalBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold text-sm px-4 py-3 rounded-2xl transition cursor-pointer"
+        >
+          <span>إغلاق</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تأكيد بدء لعبة جديدة -->
+  <div
+    id="confirmResetModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white max-w-md w-full rounded-3xl shadow-2xl border-2 border-amber-400 p-6 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl">
+        🔄
+      </div>
+      <h3 class="text-lg font-black text-slate-900">بدء جولة جديدة؟</h3>
+      <p class="text-sm text-slate-600 font-medium leading-relaxed">
+        سيتم مسح إنجازات وإجابات <span id="resetScopeText" class="font-bold text-emerald-800">المجموعة الحالية</span> للبدء من جديد نحو خط الفوز.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <button
+          id="confirmResetCurrentBtn"
+          type="button"
+          class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm py-2.5 px-4 rounded-2xl transition cursor-pointer"
+        >
+          إعادة المجموعة الحالية
+        </button>
+        <button
+          id="confirmResetAllBtn"
+          type="button"
+          class="flex-1 bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-sm py-2.5 px-4 rounded-2xl transition cursor-pointer"
+        >
+          إعادة جميع المجموعات
+        </button>
+      </div>
+      <button
+        id="cancelResetBtn"
+        type="button"
+        class="w-full text-xs font-bold text-slate-500 hover:text-slate-800 py-1 cursor-pointer"
+      >
+        تراجع
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const CARDS_DATA = [
+      {
+        id: 0,
+        numberLabel: "البطاقة 1",
+        title: "أرتّب:",
+        prompt: "رتّبي أهم أحداث استرداد الرياض بتسلسلها الصحيح.",
+        type: "order",
+        icon: "🔢",
+        accentBg: "bg-purple-700",
+        accentSoft: "bg-purple-50 border-purple-200 text-purple-900",
+        eventsToOrder: [
+          { id: "ev-3", text: "دخول قصر المصمك والسيطرة عليه في فجر يوم الخامس من شوال عام 1319هـ" },
+          { id: "ev-1", text: "الانطلاق من الكويت بصحبة رجال مخلصين نحو نجد" },
+          { id: "ev-4", text: "إعلان قيام الحكم السعودي واستقرار الأمن في الرياض" },
+          { id: "ev-2", text: "التخفي والانتظار قرب الرياض لدراسة الأوضاع وتنفيذ الخطة" },
+        ],
+        correctOrderIds: ["ev-1", "ev-2", "ev-3", "ev-4"],
+        modelAnswer:
+          "التسلسل الصحيح: (1) الانطلاق من الكويت بصحبة رجال مخلصين نحو نجد، (2) التخفي والانتظار قرب الرياض لدراسة الأوضاع وتنفيذ الخطة، (3) دخول قصر المصمك والسيطرة عليه فجر 5 شوال 1319هـ، (4) إعلان استرداد الرياض وترسيخ الأمن والاستقرار.",
+      },
+      {
+        id: 1,
+        numberLabel: "البطاقة 2",
+        title: "أعلّل:",
+        prompt: "لماذا اختار الملك عبدالعزيز تنفيذ خطته بسرية ومباغتة؟",
+        type: "text",
+        icon: "📜",
+        accentBg: "bg-emerald-700",
+        accentSoft: "bg-emerald-50 border-emerald-200 text-emerald-900",
+        placeholder: "اكتبي تعليلكِ هنا حول أهمية السرية والمباغتة في نجاح الخطة...",
+        modelAnswer:
+          "اختار الملك عبدالعزيز — رحمه الله — السرية والمباغتة لتفادي تسرب أخبار التحرك إلى الخصوم، وتقليل الخسائر البشرية، وضمان عنصر المفاجأة في وقت مبكر يحقق الحسم السريع بأقل جهد.",
+      },
+      {
+        id: 2,
+        numberLabel: "البطاقة 3",
+        title: "أحدّد:",
+        prompt: "في أي عام هجري استرد الملك عبدالعزيز الرياض؟",
+        type: "year",
+        icon: "📅",
+        accentBg: "bg-rose-700",
+        accentSoft: "bg-rose-50 border-rose-200 text-rose-900",
+        correctYear: "1319",
+        placeholder: "مثال: 1319",
+        modelAnswer:
+          "استرد الملك عبدالعزيز الرياض في عام 1319 هـ (في الخامس من شوال عام 1319 هـ / الموافق 1902 م).",
+      },
+      {
+        id: 3,
+        numberLabel: "البطاقة 4",
+        title: "أربط:",
+        prompt: "ما أثر استرداد الرياض في توحيد المملكة العربية السعودية؟",
+        type: "text",
+        icon: "🇸🇦",
+        accentBg: "bg-green-700",
+        accentSoft: "bg-green-50 border-green-200 text-green-900",
+        placeholder: "وضّحي كيف كانت الرياض نقطة الانطلاق لتوحيد البلاد...",
+        modelAnswer:
+          "شكّل استرداد الرياض نقطة الانطلاق والقاعدة الأساسية لتوحيد أقاليم المملكة العربية السعودية، إذ أعاد للأسرة السعودية مركز حكمها التاريخي ومكّنه من لمّ الشمل وتوحيد البلاد تحت راية واحدة.",
+      },
+      {
+        id: 4,
+        numberLabel: "البطاقة 5",
+        title: "أصف:",
+        prompt: "كيف كانت أحوال الرياض قبل استردادها؟",
+        type: "text",
+        icon: "🏰",
+        accentBg: "bg-amber-700",
+        accentSoft: "bg-amber-50 border-amber-200 text-amber-950",
+        placeholder: "صفي الأوضاع السياسية والاجتماعية والأمنية في الرياض قبل الاسترداد...",
+        modelAnswer:
+          "كانت أحوال الرياض قبل استردادها تتسم بالفرقة وعدم الاستقرار السياسي والأمني، وتنازع النفوذ، مما أثّر على حياة السكان وتجارتهم واستقرارهم قبل أن يعود إليها الأمن والنظام بعد استردادها.",
+      },
+      {
+        id: 5,
+        numberLabel: "البطاقة 6",
+        title: "أستنتج:",
+        prompt: "ما الصفات القيادية التي ظهرت في شخصية الملك عبدالعزيز؟",
+        type: "text",
+        icon: "🔭",
+        accentBg: "bg-sky-700",
+        accentSoft: "bg-sky-50 border-sky-200 text-sky-900",
+        placeholder: "اذكري أبرز الصفات القيادية التي تجلّت في هذا الحدث...",
+        modelAnswer:
+          "ظهرت في شخصية الملك عبدالعزيز صفات قيادية عظيمة منها: الشجاعة والإقدام، وبعد النظر وحسن التخطيط، والصبر والمثابرة، والسرية والانضباط، والاعتماد على الله ثم على الرجال المخلصين.",
+      },
+      {
+        id: 6,
+        numberLabel: "البطاقة 7",
+        title: "أقوّم:",
+        prompt: "هل كان من الممكن نجاح استرداد الرياض دون التخطيط ؟ برري إجابتك",
+        type: "text",
+        icon: "💡",
+        accentBg: "bg-purple-800",
+        accentSoft: "bg-purple-50 border-purple-200 text-purple-950",
+        placeholder: "اكتبي رأيكِ مع التبرير الواضح...",
+        modelAnswer:
+          "لم يكن من الممكن تحقيق نجاح حاسم ومستدام دون تخطيط محكم؛ لأن التخطيط شمل دراسة المكان والزمان، وتهيئة الرجال، واختيار التوقيت المناسب للمباغتة، مما جعل النجاح مدروسًا ومضمون الأثر.",
+      },
+      {
+        id: 7,
+        numberLabel: "البطاقة 8",
+        title: "أستخرج قيمة:",
+        prompt: "ما القيمة الوطنية التي نتعلمها من استرداد الرياض؟",
+        type: "text",
+        icon: "🌴",
+        accentBg: "bg-blue-700",
+        accentSoft: "bg-blue-50 border-blue-200 text-blue-900",
+        placeholder: "حددي قيمة وطنية بارزة المستفادة من الحدث...",
+        modelAnswer:
+          "من أبرز القيم الوطنية: الاعتزاز بالهوية والانتماء للوطن، والوحدة والتلاحم الوطني، والوفاء لتضحيات المؤسس ورجاله، والسعي لرفعة الوطن واستقراره.",
+      },
+      {
+        id: 8,
+        numberLabel: "البطاقة 9",
+        title: "أطبّق:",
+        prompt: "كيف نستفيد من دروس استرداد الرياض في حياتنا اليوم؟",
+        type: "text",
+        icon: "📝",
+        accentBg: "bg-rose-800",
+        accentSoft: "bg-rose-50 border-rose-200 text-rose-950",
+        placeholder: "قدّمي تطبيقات عملية في الدراسة أو العمل أو خدمة المجتمع...",
+        modelAnswer:
+          "نستفيد منها في حياتنا اليومية عبر التخطيط الجيد لأهدافنا الدراسية والمستقبلية، والصبر عند مواجهة التحديات، والعمل بروح الفريق، والالتزام بالانضباط والمسؤولية تجاه وطننا ومجتمعنا.",
+      },
+    ];
+
+    const WINNING_LINES = [
+      { indices: [0, 1, 2], label: "الصف الأول الأفقي" },
+      { indices: [3, 4, 5], label: "الصف الثاني الأفقي" },
+      { indices: [6, 7, 8], label: "الصف الثالث الأفقي" },
+      { indices: [0, 3, 6], label: "العمود الأول الرأسي" },
+      { indices: [1, 4, 7], label: "العمود الثاني الرأسي" },
+      { indices: [2, 5, 8], label: "العمود الثالث الرأسي" },
+      { indices: [0, 4, 8], label: "القطر الرئيسي" },
+      { indices: [2, 4, 6], label: "القطر الفرعي" },
+    ];
+
+    // زيادة المجموعتين لتصبح 6 مجموعات
+    const GROUPS = [
+      "المجموعة 1",
+      "المجموعة 2",
+      "المجموعة 3",
+      "المجموعة 4",
+      "المجموعة 5",
+      "المجموعة 6",
+    ];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function createEmptyGroupState() {
+      const cardsState = {};
+      CARDS_DATA.forEach((card) => {
+        cardsState[card.id] = {
+          completed: false,
+          textAnswer: "",
+          yearAnswer: "",
+          orderedIds: card.type === "order" ? card.eventsToOrder.map((e) => e.id) : [],
+        };
+      });
+      return {
+        cards: cardsState,
+        bannerDismissed: false,
+      };
+    }
+
+    let state = {
+      activeGroup: 0,
+      groups: GROUPS.map(() => createEmptyGroupState()),
+      activeModalCardId: null,
+      tempOrderedIds: [],
+    };
+
+    const groupSelectorEl = document.getElementById("groupSelector");
+    const cardsGridEl = document.getElementById("cardsGrid");
+    const completedCountEl = document.getElementById("completedCount");
+    const progressBarFillEl = document.getElementById("progressBarFill");
+    const progressPercentLabelEl = document.getElementById("progressPercentLabel");
+    const trailNodesEl = document.getElementById("trailNodes");
+    const winBannerEl = document.getElementById("winBanner");
+    const winDetailsEl = document.getElementById("winDetails");
+    const continuePlayBtn = document.getElementById("continuePlayBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    const cardModalEl = document.getElementById("cardModal");
+    const modalHeaderEl = document.getElementById("modalHeader");
+    const modalIconEl = document.getElementById("modalIcon");
+    const modalBadgeEl = document.getElementById("modalBadge");
+    const modalTitleEl = document.getElementById("modalTitle");
+    const modalPromptEl = document.getElementById("modalPrompt");
+    const modalActivityAreaEl = document.getElementById("modalActivityArea");
+    const modalFeedbackEl = document.getElementById("modalFeedback");
+    const toggleModelAnswerBtn = document.getElementById("toggleModelAnswerBtn");
+    const modelAnswerBoxEl = document.getElementById("modelAnswerBox");
+    const modelAnswerTextEl = document.getElementById("modelAnswerText");
+    const modelAnswerChevronEl = document.getElementById("modelAnswerChevron");
+    const markCompletedBtn = document.getElementById("markCompletedBtn");
+    const markCompletedLabelEl = document.getElementById("markCompletedLabel");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const cancelModalBtn = document.getElementById("cancelModalBtn");
+
+    const confirmResetModalEl = document.getElementById("confirmResetModal");
+    const resetScopeTextEl = document.getElementById("resetScopeText");
+    const confirmResetCurrentBtn = document.getElementById("confirmResetCurrentBtn");
+    const confirmResetAllBtn = document.getElementById("confirmResetAllBtn");
+    const cancelResetBtn = document.getElementById("cancelResetBtn");
+
+    function getCurrentGroupState() {
+      return state.groups[state.activeGroup];
+    }
+
+    function getWinningLinesForCurrentGroup() {
+      const groupState = getCurrentGroupState();
+      return WINNING_LINES.filter((line) =>
+        line.indices.every((idx) => groupState.cards[idx]?.completed)
+      );
+    }
+
+    function showModalFeedback(message, type = "info") {
+      modalFeedbackEl.classList.remove(
+        "hidden",
+        "bg-emerald-50",
+        "border-emerald-300",
+        "text-emerald-900",
+        "bg-amber-50",
+        "border-amber-300",
+        "text-amber-950",
+        "bg-rose-50",
+        "border-rose-300",
+        "text-rose-900"
+      );
+
+      if (type === "success") {
+        modalFeedbackEl.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
+      } else if (type === "warning") {
+        modalFeedbackEl.classList.add("bg-amber-50", "border-amber-300", "text-amber-950");
+      } else {
+        modalFeedbackEl.classList.add("bg-rose-50", "border-rose-300", "text-rose-900");
+      }
+
+      modalFeedbackEl.textContent = message;
+    }
+
+    function hideModalFeedback() {
+      modalFeedbackEl.classList.add("hidden");
+      modalFeedbackEl.textContent = "";
+    }
+
+    function renderGroupSelector() {
+      groupSelectorEl.innerHTML = "";
+      GROUPS.forEach((groupName, idx) => {
+        const isActive = idx === state.activeGroup;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = groupName;
+        btn.className = isActive
+          ? "bg-emerald-800 text-amber-200 font-extrabold text-xs px-2.5 py-1.5 rounded-xl shadow-sm transition cursor-pointer"
+          : "bg-white/70 hover:bg-white text-slate-700 font-bold text-xs px-2.5 py-1.5 rounded-xl transition cursor-pointer";
+        btn.addEventListener("click", () => {
+          state.activeGroup = idx;
+          renderAll();
+        });
+        groupSelectorEl.appendChild(btn);
+      });
+    }
+
+    function renderCardsGrid() {
+      const groupState = getCurrentGroupState();
+      const winningLines = getWinningLinesForCurrentGroup();
+      const winningCardIndices = new Set(
+        winningLines.flatMap((line) => line.indices)
+      );
+
+      cardsGridEl.innerHTML = "";
+
+      CARDS_DATA.forEach((card) => {
+        const cardState = groupState.cards[card.id];
+        const isCompleted = cardState.completed;
+        const isWinningCard = winningCardIndices.has(card.id);
+
+        const article = document.createElement("article");
+        article.className = [
+          "group relative rounded-3xl bg-white/95 border-2 p-4 sm:p-5 transition-all duration-300 flex flex-col justify-between gap-4 cursor-pointer select-none",
+          isWinningCard
+            ? "border-amber-500 shadow-win winning-card ring-2 ring-amber-300/70 bg-gradient-to-b from-amber-50/70 to-white"
+            : isCompleted
+            ? "border-emerald-500/80 shadow-card bg-gradient-to-b from-emerald-50/50 to-white"
+            : "border-amber-300/75 hover:border-emerald-700/70 hover:-translate-y-1 shadow-card",
+        ].join(" ");
+
+        let topStatusBadge = "";
+        if (isWinningCard) {
+          topStatusBadge = `<span class="inline-flex items-center gap-1 bg-amber-400 text-emerald-950 text-[11px] font-black px-2.5 py-0.5 rounded-full shadow-sm">🏁 ضمن خط الفوز</span>`;
+        } else if (isCompleted) {
+          topStatusBadge = `<span class="inline-flex items-center gap-1 bg-emerald-600 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">✓ منجزة</span>`;
+        } else {
+          topStatusBadge = `<span class="inline-flex items-center gap-1 bg-sand-100 text-slate-600 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-amber-200">${card.numberLabel}</span>`;
+        }
+
+        let previewSnippet = "";
+        if (card.type === "year" && cardState.yearAnswer) {
+          previewSnippet = `<div class="text-xs bg-rose-50 text-rose-900 border border-rose-200 rounded-xl px-3 py-1.5 font-bold">العام المدخل: ${escapeHtml(cardState.yearAnswer)} هـ</div>`;
+        } else if (card.type === "text" && cardState.textAnswer.trim()) {
+          previewSnippet = `<div class="text-xs bg-slate-50 text-slate-700 border border-slate-200 rounded-xl px-3 py-1.5 line-clamp-1 font-medium">الإجابة: ${escapeHtml(cardState.textAnswer.trim())}</div>`;
+        } else if (card.type === "order" && cardState.completed) {
+          previewSnippet = `<div class="text-xs bg-purple-50 text-purple-900 border border-purple-200 rounded-xl px-3 py-1.5 font-bold">تم ترتيب الأحداث الأربع</div>`;
+        }
+
+        article.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-12 h-12 rounded-2xl ${card.accentSoft} border flex items-center justify-center text-2xl shrink-0 shadow-sm">
+                  ${card.icon}
+                </div>
+                <div>
+                  <span class="inline-block ${card.accentBg} text-white text-sm sm:text-base font-black px-3.5 py-0.5 rounded-xl shadow-sm">
+                    ${card.title}
+                  </span>
+                </div>
+              </div>
+              <div class="shrink-0">
+                ${topStatusBadge}
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base font-extrabold text-slate-800 leading-relaxed pt-1">
+              ${card.prompt}
+            </p>
+
+            ${previewSnippet}
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold ${isCompleted ? "text-emerald-700" : "text-amber-800"} flex items-center gap-1">
+              <span>${isCompleted ? "مهمة مكتملة" : "انقري لفتح المهمة"}</span>
+            </span>
+
+            <span class="inline-flex items-center gap-1 text-xs font-extrabold px-3 py-1.5 rounded-xl transition ${
+              isCompleted
+                ? "bg-emerald-100 text-emerald-900 group-hover:bg-emerald-200"
+                : "bg-emerald-900 text-amber-200 group-hover:bg-emerald-800"
+            }">
+              <span>${isCompleted ? "مراجعة / تعديل" : "ابدئي الحل"}</span>
+              <span>←</span>
+            </span>
+          </div>
+        `;
+
+        article.addEventListener("click", () => openCardModal(card.id));
+        cardsGridEl.appendChild(article);
+      });
+    }
+
+    function renderProgressAndWinState() {
+      const groupState = getCurrentGroupState();
+      const completedCards = CARDS_DATA.filter((c) => groupState.cards[c.id].completed);
+      const count = completedCards.length;
+      const percent = Math.round((count / CARDS_DATA.length) * 100);
+
+      completedCountEl.textContent = `${count} / ${CARDS_DATA.length}`;
+      progressBarFillEl.style.width = `${percent}%`;
+      progressPercentLabelEl.textContent = `${percent}% مكتمل (${GROUPS[state.activeGroup]})`;
+
+      trailNodesEl.innerHTML = "";
+      CARDS_DATA.forEach((card, idx) => {
+        const done = groupState.cards[card.id].completed;
+        const node = document.createElement("div");
+        node.className = "flex flex-col items-center gap-1";
+        node.innerHTML = `
+          <button
+            type="button"
+            title="${card.numberLabel} — ${card.title}"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs font-black flex items-center justify-center border transition cursor-pointer ${
+              done
+                ? "bg-emerald-700 text-white border-emerald-800 shadow"
+                : "bg-white text-slate-600 border-amber-300 hover:border-emerald-600"
+            }"
+          >
+            ${done ? "✓" : idx + 1}
+          </button>
+          <span class="text-[10px] font-bold text-slate-700 hidden sm:inline">${idx + 1}</span>
+        `;
+        node.querySelector("button").addEventListener("click", () => openCardModal(card.id));
+        trailNodesEl.appendChild(node);
+      });
+
+      const winningLines = getWinningLinesForCurrentGroup();
+      if (winningLines.length > 0 && !groupState.bannerDismissed) {
+        const lineNames = winningLines.map((l) => l.label).join(" و ");
+        winDetailsEl.textContent = `حققت ${GROUPS[state.activeGroup]} ثلاث بطاقات متجاورة عبر (${lineNames}).`;
+        winBannerEl.classList.remove("hidden");
+      } else {
+        winBannerEl.classList.add("hidden");
+      }
+    }
+
+    function renderAll() {
+      renderGroupSelector();
+      renderCardsGrid();
+      renderProgressAndWinState();
+    }
+
+    function renderOrderList() {
+      const card = CARDS_DATA.find((c) => c.id === state.activeModalCardId);
+      if (!card) return;
+
+      const listContainer = document.getElementById("orderEventsList");
+      if (!listContainer) return;
+
+      listContainer.innerHTML = "";
+      state.tempOrderedIds.forEach((evId, index) => {
+        const evObj = card.eventsToOrder.find((e) => e.id === evId);
+        if (!evObj) return;
+
+        const row = document.createElement("div");
+        row.className =
+          "flex items-center justify-between gap-2.5 bg-white border border-purple-200 rounded-2xl p-3 shadow-sm";
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-xl bg-purple-700 text-white text-xs font-black flex items-center justify-center shrink-0">
+              ${index + 1}
+            </span>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
+              ${escapeHtml(evObj.text)}
+            </p>
+          </div>
+          <div class="flex flex-col gap-1 shrink-0">
+            <button
+              type="button"
+              ${index === 0 ? "disabled" : ""}
+              class="move-up-btn w-7 h-7 rounded-lg bg-slate-100 hover:bg-purple-100 disabled:opacity-30 text-slate-800 font-bold text-xs flex items-center justify-center transition cursor-pointer"
+              title="نقل للأعلى"
+            >
+              ▲
+            </button>
+            <button
+              type="button"
+              ${index === state.tempOrderedIds.length - 1 ? "disabled" : ""}
+              class="move-down-btn w-7 h-7 rounded-lg bg-slate-100 hover:bg-purple-100 disabled:opacity-30 text-slate-800 font-bold text-xs flex items-center justify-center transition cursor-pointer"
+              title="نقل للأسفل"
+            >
+              ▼
+            </button>
+          </div>
+        `;
+
+        row.querySelector(".move-up-btn").addEventListener("click", () => {
+          if (index > 0) {
+            const copy = [...state.tempOrderedIds];
+            [copy[index - 1], copy[index]] = [copy[index], copy[index - 1]];
+            state.tempOrderedIds = copy;
+            hideModalFeedback();
+            renderOrderList();
+          }
+        });
+
+        row.querySelector(".move-down-btn").addEventListener("click", () => {
+          if (index < state.tempOrderedIds.length - 1) {
+            const copy = [...state.tempOrderedIds];
+            [copy[index], copy[index + 1]] = [copy[index + 1], copy[index]];
+            state.tempOrderedIds = copy;
+            hideModalFeedback();
+            renderOrderList();
+          }
+        });
+
+        listContainer.appendChild(row);
+      });
+    }
+
+    function openCardModal(cardId) {
+      const card = CARDS_DATA.find((c) => c.id === cardId);
+      if (!card) return;
+
+      state.activeModalCardId = cardId;
+      const groupState = getCurrentGroupState();
+      const cardState = groupState.cards[cardId];
+
+      modalHeaderEl.className = `px-5 py-4 flex items-center justify-between gap-3 text-white ${card.accentBg}`;
+      modalIconEl.textContent = card.icon;
+      modalBadgeEl.textContent = `${card.numberLabel} • ${GROUPS[state.activeGroup]}`;
+      modalTitleEl.textContent = card.title;
+      modalPromptEl.textContent = card.prompt;
+
+      hideModalFeedback();
+      modelAnswerBoxEl.classList.add("hidden");
+      modelAnswerChevronEl.textContent = "▼";
+      modelAnswerTextEl.textContent = card.modelAnswer;
+
+      modalActivityAreaEl.innerHTML = "";
+
+      if (card.type === "order") {
+        state.tempOrderedIds =
+          cardState.orderedIds && cardState.orderedIds.length === card.eventsToOrder.length
+            ? [...cardState.orderedIds]
+            : card.eventsToOrder.map((e) => e.id);
+
+        modalActivityAreaEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-purple-900">رتّبي الأحداث من الأقدم (1) إلى الأحدث (4):</span>
+            <button
+              id="checkOrderBtn"
+              type="button"
+              class="text-xs font-extrabold bg-purple-700 hover:bg-purple-800 text-white px-3 py-1.5 rounded-xl transition cursor-pointer"
+            >
+              التحقق من الترتيب
+            </button>
+          </div>
+          <div id="orderEventsList" class="space-y-2"></div>
+        `;
+        renderOrderList();
+
+        document.getElementById("checkOrderBtn").addEventListener("click", () => {
+          const isCorrect = card.correctOrderIds.every(
+            (id, idx) => state.tempOrderedIds[idx] === id
+          );
+          if (isCorrect) {
+            showModalFeedback("أحسنتِ! الترتيب الزمني للأحداث صحيح تمامًا.", "success");
+          } else {
+            showModalFeedback("الترتيب يحتاج إلى مراجعة؛ حاولي تحريك البطاقات للأعلى أو للأسفل.", "warning");
+          }
+        });
+      } else if (card.type === "year") {
+        modalActivityAreaEl.innerHTML = `
+          <label for="yearInput" class="block text-xs font-extrabold text-rose-900">
+            أدخلي السنة الهجرية:
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="yearInput"
+              type="text"
+              dir="ltr"
+              value="${escapeHtml(cardState.yearAnswer || "")}"
+              placeholder="${escapeHtml(card.placeholder || "1319")}"
+              class="flex-1 text-center text-lg font-black tracking-wider border-2 border-rose-200 focus:border-rose-600 focus:outline-none rounded-2xl px-4 py-2.5 bg-white"
+            />
+            <button
+              id="checkYearBtn"
+              type="button"
+              class="bg-rose-700 hover:bg-rose-800 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-2xl transition cursor-pointer"
+            >
+              تحقق من العام
+            </button>
+          </div>
+        `;
+
+        document.getElementById("checkYearBtn").addEventListener("click", () => {
+          const val = document.getElementById("yearInput").value.trim();
+          cardState.yearAnswer = val;
+          if (val === card.correctYear) {
+            showModalFeedback("إجابة موفقة! العام الهجري هو 1319 هـ.", "success");
+          } else {
+            showModalFeedback("تأكدي من الرقم المدخل، أو استعيني بالإجابة النموذجية.", "warning");
+          }
+        });
+      } else {
+        modalActivityAreaEl.innerHTML = `
+          <label for="textAnswerInput" class="block text-xs font-extrabold text-emerald-950">
+            دوّني إجابة المجموعة أو ملخص النقاش:
+          </label>
+          <textarea
+            id="textAnswerInput"
+            rows="4"
+            placeholder="${escapeHtml(card.placeholder || "اكتبي إجابتكِ هنا...")}"
+            class="w-full border-2 border-slate-200 focus:border-emerald-700 focus:outline-none rounded-2xl p-3.5 text-sm font-semibold text-slate-800 bg-white leading-relaxed"
+          >${escapeHtml(cardState.textAnswer || "")}</textarea>
+        `;
+      }
+
+      markCompletedLabelEl.textContent = cardState.completed
+        ? "إلغاء اعتماد الإنجاز"
+        : "تم إنجاز المهمة";
+
+      cardModalEl.classList.remove("hidden");
+      cardModalEl.classList.add("flex");
+    }
+
+    function closeCardModal() {
+      cardModalEl.classList.add("hidden");
+      cardModalEl.classList.remove("flex");
+      state.activeModalCardId = null;
+    }
+
+    toggleModelAnswerBtn.addEventListener("click", () => {
+      const isHidden = modelAnswerBoxEl.classList.contains("hidden");
+      if (isHidden) {
+        modelAnswerBoxEl.classList.remove("hidden");
+        modelAnswerChevronEl.textContent = "▲";
+      } else {
+        modelAnswerBoxEl.classList.add("hidden");
+        modelAnswerChevronEl.textContent = "▼";
+      }
+    });
+
+    markCompletedBtn.addEventListener("click", () => {
+      const cardId = state.activeModalCardId;
+      if (cardId === null) return;
+
+      const card = CARDS_DATA.find((c) => c.id === cardId);
+      const groupState = getCurrentGroupState();
+      const cardState = groupState.cards[cardId];
+
+      if (card.type === "order") {
+        cardState.orderedIds = [...state.tempOrderedIds];
+      } else if (card.type === "year") {
+        const yearEl = document.getElementById("yearInput");
+        if (yearEl) cardState.yearAnswer = yearEl.value.trim();
+      } else if (card.type === "text") {
+        const textEl = document.getElementById("textAnswerInput");
+        if (textEl) cardState.textAnswer = textEl.value;
+      }
+
+      cardState.completed = !cardState.completed;
+      if (cardState.completed) {
+        groupState.bannerDismissed = false;
+      }
+
+      renderAll();
+      closeCardModal();
+    });
+
+    closeModalBtn.addEventListener("click", closeCardModal);
+    cancelModalBtn.addEventListener("click", closeCardModal);
+
+    cardModalEl.addEventListener("click", (e) => {
+      if (e.target === cardModalEl) {
+        closeCardModal();
+      }
+    });
+
+    continuePlayBtn.addEventListener("click", () => {
+      getCurrentGroupState().bannerDismissed = true;
+      renderProgressAndWinState();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      resetScopeTextEl.textContent = GROUPS[state.activeGroup];
+      confirmResetModalEl.classList.remove("hidden");
+      confirmResetModalEl.classList.add("flex");
+    });
+
+    cancelResetBtn.addEventListener("click", () => {
+      confirmResetModalEl.classList.add("hidden");
+      confirmResetModalEl.classList.remove("flex");
+    });
+
+    confirmResetCurrentBtn.addEventListener("click", () => {
+      state.groups[state.activeGroup] = createEmptyGroupState();
+      confirmResetModalEl.classList.add("hidden");
+      confirmResetModalEl.classList.remove("flex");
+      renderAll();
+    });
+
+    confirmResetAllBtn.addEventListener("click", () => {
+      state.groups = GROUPS.map(() => createEmptyGroupState());
+      confirmResetModalEl.classList.add("hidden");
+      confirmResetModalEl.classList.remove("flex");
+      renderAll();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!cardModalEl.classList.contains("hidden")) closeCardModal();
+        if (!confirmResetModalEl.classList.contains("hidden")) {
+          confirmResetModalEl.classList.add("hidden");
+          confirmResetModalEl.classList.remove("flex");
+        }
+      }
+    });
+
+    // التشغيل الأولي
+    renderAll();
+  </script>
+</body>
+</html>
